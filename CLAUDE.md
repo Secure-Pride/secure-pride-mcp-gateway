@@ -1,4 +1,8 @@
-# github-mcp-gateway
+# secure-pride-mcp-gateway
+
+Secure Pride's deployment of the `mazze93/github-mcp-gateway` template. Why it
+is separate from the personal gateway, and the founder-only credential steps:
+`docs/decisions/DECISION-001.md`.
 
 Remote MCP server on Cloudflare Workers giving MCP clients (Claude Code,
 Claude.ai/Cowork, and any spec-compliant client) authenticated GitHub access
@@ -6,14 +10,18 @@ via a GitHub App user-to-server OAuth flow.
 
 ## Deployment facts (live)
 
-- **Worker:** `github-mcp-gateway` — https://github-mcp-gateway.mazzewhiteley93.workers.dev
+Status 2026-11-29: configured, **not yet deployed**. The org GitHub App,
+Worker secrets, and deploy credentials are pending (DECISION-001).
+
+- **Worker:** `secure-pride-mcp-gateway` — https://mcp.securepride.org (custom domain;
+  `workers_dev` and `preview_urls` are false)
 - **MCP endpoint:** `/mcp` (streamable HTTP) and `/sse` (legacy SSE)
-- **KV namespace:** `OAUTH_KV` = `0773ec3dd785418c984559f47d1623e9`
-- **Secrets set on the worker:** `GITHUB_APP_CLIENT_ID`, `GITHUB_APP_CLIENT_SECRET`, `COOKIE_ENCRYPTION_KEY`
+- **KV namespace:** `OAUTH_KV` = `81dab430e72a4f9f98d3aa85865d02d7`
+- **Secrets to set on the worker:** `GITHUB_APP_CLIENT_ID`, `GITHUB_APP_CLIENT_SECRET`, `COOKIE_ENCRYPTION_KEY`
 - **Allowlist var:** `ALLOWED_GITHUB_LOGINS="mazze93"` (in `wrangler.jsonc`)
-- **GitHub App permissions:** Contents RW, Issues RW, Pull requests RW, Metadata R,
-  Administration RW. `github_update_repo` works directly (verified 2026-10-21 with a
-  no-op description update).
+- **Workers Logs:** off (`/callback` URLs carry OAuth codes); use `npm run tail`
+- **GitHub App:** org-owned under Secure-Pride, not yet created. Install it on
+  selected Secure-Pride repositories only.
 
 ## Commands
 
@@ -166,8 +174,8 @@ afterwards — tool lists are only fetched at session start.
 
 - **`github_get_check_runs` needs two App permissions the App may not have yet:**
   Checks (read) and Commit statuses (read). Without them it returns a clear
-  "missing permission" error, not a crash. Granting them is Mazze's call at
-  https://github.com/settings/installations.
+  "missing permission" error, not a crash. Granting them is Mazze's call in the Secure-Pride org's
+  GitHub App settings.
 
 - **Destructive tools** — `github_merge_pull_request` and `github_delete_file`
   are irreversible; always confirm with the user before invoking them.
@@ -211,4 +219,4 @@ afterwards — tool lists are only fetched at session start.
 - **Client connection fails at token exchange** → check workers-oauth-provider
   issues #133/#108 (path audience validation) before debugging locally.
 - Changing GitHub App permissions requires Mazze to approve the change on the
-  installation page: https://github.com/settings/installations
+  Secure-Pride org's installation page.

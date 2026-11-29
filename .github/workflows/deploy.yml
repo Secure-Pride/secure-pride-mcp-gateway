@@ -48,7 +48,7 @@ jobs:
     # history are available from the repo settings without touching this file.
     environment:
       name: production
-      url: ${{ vars.WORKER_BASE_URL || 'https://github-mcp-gateway.mazzewhiteley93.workers.dev' }}
+      url: ${{ vars.WORKER_BASE_URL || 'https://mcp.securepride.org' }}
 
     steps:
       # Third-party actions are pinned to a full commit SHA, never a mutable
@@ -96,7 +96,7 @@ jobs:
           # Actions > Variables) to your Worker's URL; without it this falls
           # back to the upstream deployment, which would report a green deploy
           # based on somebody else's live Worker.
-          BASE: ${{ vars.WORKER_BASE_URL || 'https://github-mcp-gateway.mazzewhiteley93.workers.dev' }}
+          BASE: ${{ vars.WORKER_BASE_URL || 'https://mcp.securepride.org' }}
         run: |
           set -uo pipefail
           Q="response_type=code&client_id=https%3A%2F%2Fclaude.ai%2Foauth%2Fclaude-code-client-metadata&code_challenge=abc&code_challenge_method=S256&state=xyz"

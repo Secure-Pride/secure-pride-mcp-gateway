@@ -10,7 +10,7 @@ import type { Props } from "./types";
 
 export class GitHubMcpAgent extends McpAgent<Env, Record<string, never>, Props> {
 	server = new McpServer({
-		name: "github-mcp-gateway",
+		name: "secure-pride-mcp-gateway",
 		version: "1.0.0",
 	});
 

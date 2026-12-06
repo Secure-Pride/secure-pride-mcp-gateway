@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "github-mcp-gateway",
+  "name": "secure-pride-mcp-gateway",
   "main": "src/index.ts",
   "compatibility_date": "2025-04-01",
   // global_fetch_strictly_public is NECESSARY BUT NOT SUFFICIENT for CIMD
@@ -20,9 +20,21 @@
   // provider option, and deploy.yml's smoke test flipped 200 -> 400 across two
   // deploys of identical code before it was found. Do not remove either half.
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  // Secure Pride: Workers Logs stay off. An invocation log records the
+  // request URL, and /callback carries GitHub's one-time OAuth `code` in its
+  // query string. Matches the Secure-Pride/secure-pride precedent
+  // (DECISION-015 there). `npm run tail` still streams live logs on demand.
+  // See docs/decisions/DECISION-001.md.
   "observability": {
-    "enabled": true
+    "enabled": false
   },
+
+  // Served only on the Secure Pride zone, so zone WAF and bot protection
+  // apply (workers.dev has no zone, so POST /register had no rate limiting).
+  // Alternate URLs stay off in source so a later deploy cannot reopen them.
+  "routes": [{ "pattern": "mcp.securepride.org", "custom_domain": true }],
+  "workers_dev": false,
+  "preview_urls": false,
 
   // Comma-separated GitHub logins permitted to use this server (checked at
   // the OAuth callback). Anyone else completing the GitHub consent screen
@@ -37,7 +49,7 @@
   "kv_namespaces": [
     {
       "binding": "OAUTH_KV",
-      "id": "0773ec3dd785418c984559f47d1623e9"
+      "id": "81dab430e72a4f9f98d3aa85865d02d7"
     }
   ],
 

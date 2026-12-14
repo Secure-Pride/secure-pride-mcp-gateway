@@ -2,7 +2,7 @@
 
 ## Reporting a vulnerability
 
-**Report privately via [GitHub Security Advisories](https://github.com/mazze93/github-mcp-gateway/security/advisories/new).**
+**Report privately via [GitHub Security Advisories](https://github.com/Secure-Pride/secure-pride-mcp-gateway/security/advisories/new).**
 Do not open a public issue — this repository is an OAuth authorization
 server, and a public report is a live disclosure while the Worker is
 still deployed.
@@ -13,8 +13,9 @@ path and the advisory is published once the deployed Worker is patched.
 
 ## What is in scope
 
-This project runs one deployed Worker at
-`github-mcp-gateway.mazzewhiteley93.workers.dev`. The security-relevant
+This project runs one deployed Worker at `mcp.securepride.org`
+(Secure Pride's deployment of the `mazze93/github-mcp-gateway` template).
+Findings in shared template code may also affect upstream. The security-relevant
 surface is small and specific:
 
 | Area | Where | What would be a finding |

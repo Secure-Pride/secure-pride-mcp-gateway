@@ -1,5 +1,5 @@
 {
-  "name": "github-mcp-gateway",
+  "name": "secure-pride-mcp-gateway",
   "version": "1.1.0",
   "private": true,
   "license": "Apache-2.0",
@@ -18,16 +18,16 @@
     "claude-code",
     "typescript"
   ],
-  "description": "Remote MCP server exposing GitHub (repos, issues, PRs, contents, search) to MCP clients, authenticated via a GitHub App OAuth user-to-server flow. Deployed on Cloudflare Workers.",
+  "description": "Secure Pride's remote MCP server exposing GitHub (repos, issues, PRs, contents, search) to MCP clients, authenticated via a GitHub App OAuth user-to-server flow. Deployed on Cloudflare Workers.",
   "type": "module",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/mazze93/github-mcp-gateway.git"
+    "url": "git+https://github.com/Secure-Pride/secure-pride-mcp-gateway.git"
   },
   "bugs": {
-    "url": "https://github.com/mazze93/github-mcp-gateway/issues"
+    "url": "https://github.com/Secure-Pride/secure-pride-mcp-gateway/issues"
   },
-  "homepage": "https://github.com/mazze93/github-mcp-gateway#readme",
+  "homepage": "https://github.com/Secure-Pride/secure-pride-mcp-gateway#readme",
   "scripts": {
     "dev": "wrangler dev",
     "deploy": "wrangler deploy",
